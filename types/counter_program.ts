@@ -253,55 +253,6 @@ export type CounterProgram = {
         }
       ],
       "args": []
-    },
-    {
-      "name": "set",
-      "discriminator": [
-        198,
-        51,
-        53,
-        241,
-        116,
-        29,
-        126,
-        194
-      ],
-      "accounts": [
-        {
-          "name": "counter",
-          "writable": true,
-          "pda": {
-            "seeds": [
-              {
-                "kind": "const",
-                "value": [
-                  99,
-                  111,
-                  117,
-                  110,
-                  116,
-                  101,
-                  114
-                ]
-              },
-              {
-                "kind": "account",
-                "path": "user"
-              }
-            ]
-          }
-        },
-        {
-          "name": "user",
-          "signer": true
-        }
-      ],
-      "args": [
-        {
-          "name": "newCount",
-          "type": "u64"
-        }
-      ]
     }
   ],
   "accounts": [
@@ -332,13 +283,6 @@ export type CounterProgram = {
         151,
         167
       ]
-    }
-  ],
-  "errors": [
-    {
-      "code": 6000,
-      "name": "countTooHigh",
-      "msg": "Count cannot exceed 1000"
     }
   ],
   "types": [

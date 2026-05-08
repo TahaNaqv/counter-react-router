@@ -12,27 +12,16 @@ import "./app.css";
 
 import { createAppKit } from "@reown/appkit/react";
 import { SolanaAdapter } from "@reown/appkit-adapter-solana/react";
-import { solana, solanaTestnet, solanaDevnet } from "@reown/appkit/networks";
+import { appkitNetworks, metadata, projectId } from "./lib/appkit";
 
 // 0. Set up Solana Adapter
 const solanaWeb3JsAdapter = new SolanaAdapter();
 
-// 1. Get projectId from https://dashboard.reown.com
-const projectId = "892f700c49bca0bf62e76a0ee86a7702";
-
-// 2. Create a metadata object - optional
-const metadata = {
-  name: "Counter",
-  description: "Counter DApp",
-  url: "https://example.com", // origin must match your domain & subdomain
-  icons: ["https://avatars.githubusercontent.com/u/179229932"],
-};
-
-// 3. Create modal
+// Create modal once at module scope (AppKit best practice)
 createAppKit({
   adapters: [solanaWeb3JsAdapter],
-  networks: [solanaDevnet],
-  metadata: metadata,
+  networks: appkitNetworks,
+  metadata,
   projectId,
   features: {
     analytics: true, // Optional - defaults to your Cloud configuration
